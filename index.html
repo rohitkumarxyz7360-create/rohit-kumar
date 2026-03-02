@@ -1,0 +1,85 @@
+<!DOCTYPE html><html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rohit Hotel Menu</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: #f4f4f4;
+            text-align: center;
+        }
+        header {
+            background: darkred;
+            color: white;
+            padding: 20px;
+            font-size: 24px;
+        }
+        .container {
+            padding: 20px;
+        }
+        .menu {
+            background: white;
+            max-width: 400px;
+            margin: 20px auto;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.2);
+        }
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+        li {
+            padding: 8px 0;
+            border-bottom: 1px solid #ddd;
+        }
+        #qrcode {
+            margin-top: 20px;
+        }
+        button {
+            padding: 10px 15px;
+            background: darkgreen;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: green;
+        }
+    </style>
+</head>
+<body><header>Rohit Hotel - Digital Menu</header><div class="container">
+    <div class="menu">
+        <h2>Menu</h2>
+        <ul>
+            <li>Paneer Butter Masala - ₹180</li>
+            <li>Chicken Curry - ₹220</li>
+            <li>Veg Biryani - ₹150</li>
+            <li>Tandoori Roti - ₹15</li>
+            <li>Cold Drink - ₹40</li>
+        </ul>
+    </div><h3>Scan QR Code to View Menu</h3>
+<div id="qrcode"></div>
+
+<br>
+<button onclick="generateQR()">Generate QR Code</button>
+
+</div><script>
+    function generateQR() {
+        document.getElementById("qrcode").innerHTML = "";
+        new QRCode(document.getElementById("qrcode"), {
+            text: window.location.href,
+            width: 200,
+            height: 200
+        });
+    }
+
+    // Auto generate on load
+    window.onload = generateQR;
+</script></body>
+</html>
